@@ -2,7 +2,7 @@
   "name": "openlet",
   "version": "0.1.0",
   "private": false,
-  "description": "Free, open-source flashcard app with spaced repetition. Quizlet product feel without the paywall.",
+  "description": "Self-hosted, open-source flashcard app with spaced repetition. Quizlet product feel without the paywall.",
   "license": "MIT",
   "repository": {
     "type": "git",

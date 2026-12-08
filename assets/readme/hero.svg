@@ -24,8 +24,8 @@
     <!-- Site Link / Demo Box -->
     <g transform="translate(0, 162)">
       <rect width="436" height="48" rx="8" fill="#FFFFFF" stroke="#4255FF" stroke-width="1.5"/>
-      <text x="16" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#4255FF" font-weight="700">WEB</text>
-      <text x="60" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#303545" font-weight="600">https://openletapp.vercel.app</text>
+      <text x="16" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#4255FF" font-weight="700">SELF-HOST</text>
+      <text x="118" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#303545" font-weight="600">github.com/ChloeVPin/Openlet</text>
     </g>
   </g>
 
