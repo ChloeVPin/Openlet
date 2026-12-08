@@ -34,15 +34,15 @@ export function FlashcardFace({
   return (
     <div
       className={cn(
-        'absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-[#e8eaf0] bg-white p-6 sm:p-8',
-        !isFront && 'border-[#e0e4ff] bg-[#fafbff]',
+        'absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-border bg-surface p-6 sm:p-8',
+        !isFront && 'border-brand-soft bg-brand-soft/40',
         size === 'lg' ? 'min-h-[280px]' : 'min-h-[200px]',
       )}
       style={{
         backfaceVisibility: 'hidden',
         WebkitBackfaceVisibility: 'hidden',
         transform: isFront ? 'rotateY(0deg)' : 'rotateY(180deg)',
-        boxShadow: '0 12px 40px -12px rgba(26,29,38,0.1), 0 4px 12px -4px rgba(66,85,255,0.06)',
+        boxShadow: 'var(--elevation-card)',
       }}
       aria-hidden={isFront ? flipped : !flipped}
     >
@@ -52,8 +52,8 @@ export function FlashcardFace({
             type="button"
             onClick={onToggleStar}
             className={cn(
-              "rounded-xl p-2 transition hover:bg-[#f6f7fb]",
-              isStarred ? "text-[#f59e0b] hover:text-[#d97706]" : "text-[#7c84a0] hover:text-[#1a1d26]"
+              "rounded-xl p-2 transition hover:bg-background",
+              isStarred ? "text-warning hover:text-warning/80" : "text-subtle-foreground hover:text-foreground"
             )}
             aria-label={isStarred ? "Unstar card" : "Star card"}
           >
@@ -63,17 +63,17 @@ export function FlashcardFace({
         <button
           type="button"
           onClick={handleSpeak}
-          className="rounded-xl p-2 text-[#7c84a0] transition hover:bg-[#f6f7fb] hover:text-[#1a1d26]"
+          className="rounded-xl p-2 text-subtle-foreground transition hover:bg-background hover:text-foreground"
           aria-label="Listen to pronunciation"
         >
           <Volume2 className="size-4" />
         </button>
       </div>
 
-      <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#7c84a0]">{label}</p>
+      <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-subtle-foreground">{label}</p>
       <p
         className={cn(
-          'mt-4 max-w-full text-center leading-snug text-[#1a1d26]',
+          'mt-4 max-w-full text-center leading-snug text-foreground',
           isFront ? 'font-display font-semibold' : 'font-semibold',
           size === 'lg' ? 'text-xl sm:text-2xl' : 'text-lg',
           text.length > 120 && 'text-base sm:text-lg font-sans',
@@ -83,7 +83,7 @@ export function FlashcardFace({
         {text}
       </p>
       {isFront && !flipped && (
-        <p className="mt-8 text-xs font-semibold text-[#7c84a0]">Click to flip</p>
+        <p className="mt-8 text-xs font-semibold text-subtle-foreground">Click to flip</p>
       )}
     </div>
   )

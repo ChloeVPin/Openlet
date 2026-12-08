@@ -22,8 +22,8 @@ export function LogoMark({
       aria-label={title}
     >
       <title>{title}</title>
-      <rect width="32" height="32" rx="8" fill="#4255FF" />
-      <circle cx="16" cy="16" r="7.5" stroke="#FFFFFF" strokeWidth="4" fill="none" />
+      <rect width="32" height="32" rx="8" fill="var(--brand)" />
+      <circle cx="16" cy="16" r="7.5" stroke="white" strokeWidth="4" fill="none" />
     </svg>
   )
 }

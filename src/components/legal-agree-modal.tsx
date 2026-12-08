@@ -78,8 +78,8 @@ export function LegalAgreeModal({
         <div className="space-y-5">
           {doc.sections.map((s) => (
             <section key={s.heading}>
-              <h3 className="text-sm font-bold text-[#303545] ">{s.heading}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-[#646f90]">{s.body}</p>
+              <h3 className="text-sm font-bold text-foreground ">{s.heading}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.body}</p>
             </section>
           ))}
         </div>

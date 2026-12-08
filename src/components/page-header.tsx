@@ -24,7 +24,7 @@ export function PageHeader({
           <div className="flex items-center gap-2.5">
             <h1 className="text-2xl font-bold tracking-tight text-foreground">{title}</h1>
             {badge ? (
-              <span className="rounded-full bg-[#fff7ed] px-2 py-0.5 text-[11px] font-bold text-[#c2410c]">
+              <span className="rounded-full bg-warning/15 px-2 py-0.5 text-[11px] font-bold text-[color-mix(in_oklab,var(--warning)_55%,var(--foreground))]">
                 {badge}
               </span>
             ) : null}
