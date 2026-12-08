@@ -1,6 +1,12 @@
 import type { ReactNode } from 'react'
+import { Field as BaseField } from '@base-ui/react/field'
 import { cn } from '../../lib/cn'
 
+/**
+ * Thin, product-shaped wrapper over Base UI Field.
+ * Keeps the id/error/hint contract used across the app; new code can also use
+ * the raw parts (`Field.Root`, `Field.Control`, ...) re-exported below.
+ */
 export function Field({
   id,
   label,
@@ -16,28 +22,32 @@ export function Field({
   children: ReactNode
   className?: string
 }) {
-  const errorId = `${id}-error`
   const hintId = `${id}-hint`
 
   return (
-    <div className={cn('space-y-1.5', className)}>
-      <label htmlFor={id} className="block text-xs font-bold text-[#646f90]">
+    <BaseField.Root className={cn('space-y-1.5', className)}>
+      <BaseField.Label htmlFor={id} className="block text-xs font-bold text-muted-foreground">
         {label}
-      </label>
+      </BaseField.Label>
       {children}
       {error ? (
-        <p id={errorId} role="alert" className="text-xs font-semibold text-[#ff725b]">
+        <BaseField.Error
+          id={`${id}-error`}
+          match={true}
+          className="text-xs font-semibold text-danger"
+        >
           {error}
-        </p>
+        </BaseField.Error>
       ) : hint ? (
-        <p id={hintId} className="text-xs text-[#7a82a5]">
+        <BaseField.Description id={hintId} className="text-xs text-subtle-foreground">
           {hint}
-        </p>
+        </BaseField.Description>
       ) : null}
-    </div>
+    </BaseField.Root>
   )
 }
 
+/** a11y props for controls used outside Base UI Field.Control. */
 export function fieldA11y(id: string, error?: string, hint?: string) {
   const describedBy = [error ? `${id}-error` : null, !error && hint ? `${id}-hint` : null]
     .filter(Boolean)
@@ -48,3 +58,9 @@ export function fieldA11y(id: string, error?: string, hint?: string) {
     'aria-describedby': describedBy || undefined,
   }
 }
+
+export const FieldRoot = BaseField.Root
+export const FieldLabel = BaseField.Label
+export const FieldControl = BaseField.Control
+export const FieldError = BaseField.Error
+export const FieldDescription = BaseField.Description

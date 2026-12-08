@@ -59,9 +59,9 @@ export function SetCard({
   return (
     <article
       className={cn(
-        'group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#edeff4] bg-white anim-fade-up',
-        'hover:border-[#c9cce0] hover:shadow-[0_2px_10px_rgb(48_53_69/0.08)]',
-        'has-[:focus-visible]:border-[#4255ff]/50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[#4255ff]/15',
+        'group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-border bg-surface anim-fade-up',
+        'hover:border-border-strong hover:shadow-card',
+        'has-[:focus-visible]:border-ring/50 has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring/15',
         compact ? 'min-h-[140px]' : 'min-h-[164px]',
       )}
       style={
@@ -101,31 +101,37 @@ export function SetCard({
       </div>
 
       {/* Info section below the colored header */}
-      <div className="pointer-events-none relative z-[1] flex items-center gap-2 bg-white px-4 py-3">
+      <div className="pointer-events-none relative z-[1] flex items-center gap-2 bg-surface px-4 py-3">
         <div className="min-w-0 flex-1">
           {!compact && set.description ? (
-            <p className="mb-1 line-clamp-1 text-left text-xs text-[#646f90]">{set.description}</p>
+            <p className="mb-1 line-clamp-1 text-left text-xs text-muted-foreground">
+              {set.description}
+            </p>
           ) : null}
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-[#646f90]">
-            <span className="tabular-nums text-[#303545]">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-muted-foreground">
+            <span className="tabular-nums text-foreground">
               {set.cardCount} {set.cardCount === 1 ? 'term' : 'terms'}
             </span>
             {due > 0 ? (
               <span
                 className={cn(
                   'rounded-full px-2 py-0.5 font-bold',
-                  highlightDue ? 'bg-[#4255ff] text-white' : 'bg-[#edefff] text-[#2a35b8]',
+                  highlightDue
+                    ? 'bg-primary text-primary-foreground'
+                    : 'bg-brand-soft text-brand-ink',
                 )}
               >
                 {due} due
               </span>
             ) : null}
             {set.subject ? (
-              <span className="rounded-full bg-[#f6f7fb] px-2 py-0.5 text-[#646f90]">
+              <span className="rounded-full bg-background px-2 py-0.5 text-muted-foreground">
                 {set.subject}
               </span>
             ) : null}
-            {last ? <span className="font-medium text-[#7a82a5]">Studied {last}</span> : null}
+            {last ? (
+              <span className="font-medium text-subtle-foreground">Studied {last}</span>
+            ) : null}
           </div>
         </div>
 
@@ -141,9 +147,9 @@ export function SetCard({
               }}
               className={cn(
                 'pointer-events-auto inline-flex size-11 shrink-0 items-center justify-center rounded-2xl',
-                'border border-[#edeff4] bg-[#f6f7fb] text-[#646f90]',
-                'transition-colors hover:border-[#c9cce0] hover:bg-white hover:text-[#4255ff]',
-                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4255ff]',
+                'border border-border bg-background text-muted-foreground',
+                'transition-colors hover:border-border-strong hover:bg-surface hover:text-primary',
+                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
               )}
               aria-label={`Change cover for ${set.title}`}
             >

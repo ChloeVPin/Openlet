@@ -1,3 +1,4 @@
+import { Progress as BaseProgress } from '@base-ui/react/progress'
 import { cn } from '../../lib/cn'
 
 export function Progress({
@@ -11,20 +12,15 @@ export function Progress({
 }) {
   const v = Math.max(0, Math.min(100, value))
   return (
-    <div
-      className={cn('h-1.5 w-full overflow-hidden rounded-full bg-[#e8eaf0]', className)}
-      role="progressbar"
-      aria-valuenow={Math.round(v)}
-      aria-valuemin={0}
-      aria-valuemax={100}
-    >
-      <div
-        className={cn(
-          'h-full rounded-full bg-[#4255ff] transition-[width] duration-300 ease-out',
-          barClassName,
-        )}
-        style={{ width: `${v}%` }}
-      />
-    </div>
+    <BaseProgress.Root value={v} className={cn('h-1.5 w-full', className)}>
+      <BaseProgress.Track className="h-full w-full overflow-hidden rounded-full bg-surface-muted">
+        <BaseProgress.Indicator
+          className={cn(
+            'rounded-full bg-primary transition-[width] duration-300 ease-out',
+            barClassName,
+          )}
+        />
+      </BaseProgress.Track>
+    </BaseProgress.Root>
   )
 }

@@ -150,10 +150,10 @@ function Dashboard() {
   if (loading) {
     return (
       <ProductPage>
-        <div className="h-9 w-48 animate-pulse rounded-lg bg-white" />
+        <div className="h-9 w-48 animate-pulse rounded-lg bg-surface" />
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {[1, 2, 3].map((i) => (
-            <div key={i} className="h-36 animate-pulse rounded-2xl bg-white" />
+            <div key={i} className="h-36 animate-pulse rounded-2xl bg-surface" />
           ))}
         </div>
       </ProductPage>
@@ -170,7 +170,7 @@ function Dashboard() {
     <ProductPage wide>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-tight text-[#1a1d26]">Your library</h1>
+          <h1 className="text-3xl font-extrabold tracking-tight text-foreground">Your library</h1>
           <div className="mt-4 flex items-center gap-2">
             {(['sets', 'folders', 'classes', 'discover'] as const).map((tab) => (
               <button
@@ -179,8 +179,8 @@ function Dashboard() {
                 className={cn(
                   'rounded-full px-4 py-1.5 text-sm font-bold capitalize transition-colors',
                   activeTab === tab
-                    ? 'bg-[#4255ff] text-white'
-                    : 'bg-white text-[#4a5065] hover:bg-[#e8eaf0]',
+                    ? 'bg-primary text-primary-foreground'
+                    : 'bg-surface text-muted-foreground hover:bg-surface-muted',
                 )}
               >
                 {tab}
@@ -229,42 +229,42 @@ function Dashboard() {
       </div>
 
       {analytics && analytics.overall && (
-        <section className="mt-8 rounded-2xl border border-[#e8eaf0] bg-white p-6">
+        <section className="mt-8 rounded-2xl border border-border bg-surface p-6">
           <div className="flex items-center gap-2 mb-4">
-            <Activity className="size-5 text-[#4255ff]" />
-            <h2 className="text-lg font-bold text-[#1a1d26]">Study Analytics</h2>
+            <Activity className="size-5 text-primary" />
+            <h2 className="text-lg font-bold text-foreground">Study Analytics</h2>
           </div>
           <div className="grid gap-6 sm:grid-cols-3">
-            <div className="rounded-xl bg-[#f6f7fb] p-4">
-              <p className="text-sm font-semibold text-[#4a5065]">Avg Retention</p>
-              <p className="mt-1 text-2xl font-extrabold tabular-nums text-[#1a1d26]">
+            <div className="rounded-xl bg-background p-4">
+              <p className="text-sm font-semibold text-muted-foreground">Avg Retention</p>
+              <p className="mt-1 text-2xl font-extrabold tabular-nums text-foreground">
                 {analytics.overall.avgStability > 0
                   ? Math.min(99, Math.round(analytics.overall.avgStability * 10)) + '%'
                   : 'N/A'}
               </p>
             </div>
-            <div className="rounded-xl bg-[#f6f7fb] p-4">
-              <p className="text-sm font-semibold text-[#4a5065]">Total Reps</p>
-              <p className="mt-1 text-2xl font-extrabold tabular-nums text-[#1a1d26]">
+            <div className="rounded-xl bg-background p-4">
+              <p className="text-sm font-semibold text-muted-foreground">Total Reps</p>
+              <p className="mt-1 text-2xl font-extrabold tabular-nums text-foreground">
                 {analytics.overall.totalReps}
               </p>
             </div>
-            <div className="rounded-xl bg-[#fef2f2] p-4">
-              <p className="text-sm font-semibold text-[#e11d48]">Total Lapses</p>
-              <p className="mt-1 text-2xl font-extrabold tabular-nums text-[#e11d48]">
+            <div className="rounded-xl bg-danger/10 p-4">
+              <p className="text-sm font-semibold text-danger">Total Lapses</p>
+              <p className="mt-1 text-2xl font-extrabold tabular-nums text-danger">
                 {analytics.overall.totalLapses}
               </p>
             </div>
           </div>
           {analytics.weakestCards?.length > 0 && (
             <div className="mt-6">
-              <p className="text-sm font-semibold text-[#4a5065]">Weakest terms to review</p>
+              <p className="text-sm font-semibold text-muted-foreground">Weakest terms to review</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {analytics.weakestCards.map((c: any) => (
                   <a
                     key={c.cardId}
                     href={`/set/${c.setId}/learn`}
-                    className="rounded-md border border-[#e8eaf0] px-2 py-1 text-xs font-semibold text-[#1a1d26] hover:border-[#4255ff]"
+                    className="rounded-md border border-border px-2 py-1 text-xs font-semibold text-foreground hover:border-ring"
                   >
                     {c.term}
                   </a>
@@ -278,12 +278,12 @@ function Dashboard() {
       {activeTab === 'sets' && (
         <div className="mt-10 space-y-10">
           {userSets.length === 0 ? (
-            <div className="rounded-2xl border border-[#e8eaf0] bg-white p-6 sm:p-8 text-center">
-              <div className="flex size-14 items-center justify-center rounded-2xl bg-[#eef0ff] text-[#4255ff] mx-auto">
+            <div className="rounded-2xl border border-border bg-surface p-6 sm:p-8 text-center">
+              <div className="flex size-14 items-center justify-center rounded-2xl bg-brand-soft text-primary mx-auto">
                 <BookOpen className="size-6" />
               </div>
-              <h2 className="mt-5 text-xl font-extrabold text-[#1a1d26]">Welcome to Openlet</h2>
-              <p className="mt-2 text-sm text-[#4a5065]">Create a set to start studying.</p>
+              <h2 className="mt-5 text-xl font-extrabold text-foreground">Welcome to Openlet</h2>
+              <p className="mt-2 text-sm text-muted-foreground">Create a set to start studying.</p>
               <a href="/create" className="mt-6 inline-flex">
                 <Button size="md">Create your first set</Button>
               </a>
@@ -293,9 +293,9 @@ function Dashboard() {
               {dueSets.length > 0 && (
                 <section>
                   <div className="mb-3 flex items-center gap-2">
-                    <Clock className="size-4 text-[#4255ff]" />
+                    <Clock className="size-4 text-primary" />
                     <SectionLabel>Due for review</SectionLabel>
-                    <span className="rounded-full bg-[#eef0ff] px-2 py-0.5 text-xs font-bold text-[#2a35b8]">
+                    <span className="rounded-full bg-brand-soft px-2 py-0.5 text-xs font-bold text-brand-ink">
                       {totalDue}
                     </span>
                   </div>
@@ -350,9 +350,9 @@ function Dashboard() {
         <div className="mt-10">
           <SectionLabel>Your folders</SectionLabel>
           {folders.length === 0 ? (
-            <div className="mt-4 rounded-2xl border border-[#e8eaf0] bg-white py-12 text-center">
-              <FolderIcon className="mx-auto size-12 text-[#939bb4]" />
-              <p className="mt-4 text-sm font-medium text-[#4a5065]">
+            <div className="mt-4 rounded-2xl border border-border bg-surface py-12 text-center">
+              <FolderIcon className="mx-auto size-12 text-border-strong" />
+              <p className="mt-4 text-sm font-medium text-muted-foreground">
                 You don't have any folders yet.
               </p>
             </div>
@@ -362,13 +362,13 @@ function Dashboard() {
                 <a
                   key={f.id}
                   href={`/folder/${f.id}`}
-                  className="flex flex-col gap-2 rounded-2xl border border-[#e8eaf0] bg-white p-4 hover:border-[#d9dde8] hover:shadow-sm transition"
+                  className="flex flex-col gap-2 rounded-2xl border border-border bg-surface p-4 hover:border-border-strong hover:shadow-sm transition"
                 >
                   <div className="flex items-center gap-2">
-                    <FolderIcon className="size-5 text-[#4a5065]" />
-                    <h3 className="font-bold text-[#1a1d26]">{f.name}</h3>
+                    <FolderIcon className="size-5 text-muted-foreground" />
+                    <h3 className="font-bold text-foreground">{f.name}</h3>
                   </div>
-                  <p className="text-xs font-semibold text-[#7c84a0]">{f.set_count} sets</p>
+                  <p className="text-xs font-semibold text-subtle-foreground">{f.set_count} sets</p>
                 </a>
               ))}
             </div>
@@ -380,9 +380,9 @@ function Dashboard() {
         <div className="mt-10">
           <SectionLabel>Your classes</SectionLabel>
           {classes.length === 0 ? (
-            <div className="mt-4 rounded-2xl border border-[#e8eaf0] bg-white py-12 text-center">
-              <Users className="mx-auto size-12 text-[#939bb4]" />
-              <p className="mt-4 text-sm font-medium text-[#4a5065]">
+            <div className="mt-4 rounded-2xl border border-border bg-surface py-12 text-center">
+              <Users className="mx-auto size-12 text-border-strong" />
+              <p className="mt-4 text-sm font-medium text-muted-foreground">
                 You aren't in any classes yet.
               </p>
             </div>
@@ -392,14 +392,14 @@ function Dashboard() {
                 <a
                   key={c.id}
                   href={`/class/${c.id}`}
-                  className="flex flex-col gap-2 rounded-2xl border border-[#e8eaf0] bg-white p-4 hover:border-[#d9dde8] hover:shadow-sm transition"
+                  className="flex flex-col gap-2 rounded-2xl border border-border bg-surface p-4 hover:border-border-strong hover:shadow-sm transition"
                 >
                   <div className="flex items-center gap-2">
-                    <Users className="size-5 text-[#4a5065]" />
-                    <h3 className="font-bold text-[#1a1d26]">{c.name}</h3>
+                    <Users className="size-5 text-muted-foreground" />
+                    <h3 className="font-bold text-foreground">{c.name}</h3>
                   </div>
-                  {c.school && <p className="text-xs text-[#4a5065]">{c.school}</p>}
-                  <p className="text-xs font-semibold text-[#7c84a0]">{c.set_count} sets</p>
+                  {c.school && <p className="text-xs text-muted-foreground">{c.school}</p>}
+                  <p className="text-xs font-semibold text-subtle-foreground">{c.set_count} sets</p>
                 </a>
               ))}
             </div>
@@ -417,9 +417,9 @@ function Dashboard() {
               ))}
             </div>
           ) : discoverSets.length === 0 ? (
-            <div className="mt-4 rounded-2xl border border-[#e8eaf0] bg-white py-12 text-center">
-              <BookOpen className="mx-auto size-12 text-[#939bb4]" />
-              <p className="mt-4 text-sm font-medium text-[#4a5065]">
+            <div className="mt-4 rounded-2xl border border-border bg-surface py-12 text-center">
+              <BookOpen className="mx-auto size-12 text-border-strong" />
+              <p className="mt-4 text-sm font-medium text-muted-foreground">
                 No public study sets available to discover yet.
               </p>
             </div>
@@ -520,7 +520,7 @@ function Dashboard() {
             />
           </Field>
           {formError.form && (
-            <p role="alert" className="text-sm font-semibold text-[#e11d48]">
+            <p role="alert" className="text-sm font-semibold text-danger">
               {formError.form}
             </p>
           )}

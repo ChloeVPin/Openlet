@@ -32,7 +32,7 @@ export function SetCoverModal({
   const parsed = splitCoverCover(currentCover)
   const [draftCover, setDraftCover] = useState(parsed.cover || 'default')
   const [draftIcon, setDraftIcon] = useState(parsed.icon || 'layers')
-  const [customHex, setCustomHex] = useState('#4255ff')
+  const [customHex, setCustomHex] = useState('var(--brand)')
 
   useEffect(() => {
     if (!open) return
@@ -89,8 +89,8 @@ export function SetCoverModal({
       >
         {/* Left preview column */}
         <div>
-          <p className="text-xs font-bold uppercase tracking-wide text-[#7a82a5]">Preview</p>
-          <div className="mt-2 rounded-3xl border border-[#edeff4] bg-white p-2.5 sm:p-3 lg:sticky lg:top-0 lg:mt-3 lg:p-3.5">
+          <p className="text-xs font-bold uppercase tracking-wide text-subtle-foreground">Preview</p>
+          <div className="mt-2 rounded-3xl border border-border bg-surface p-2.5 sm:p-3 lg:sticky lg:top-0 lg:mt-3 lg:p-3.5">
             <div
               className="flex min-h-[72px] items-end rounded-2xl px-3.5 py-3.5 sm:min-h-[88px] lg:min-h-[112px] lg:px-4 lg:py-4"
               style={{ background: preview.plate }}
@@ -102,12 +102,12 @@ export function SetCoverModal({
                 {setTitle || 'Untitled set'}
               </p>
             </div>
-            <div className="flex items-center gap-2 px-1 pt-2.5 pb-0.5 text-xs font-semibold text-[#646f90]">
-              <span className="tabular-nums text-[#303545]">12 terms</span>
-              <span className="text-[#7a82a5]">Preview</span>
+            <div className="flex items-center gap-2 px-1 pt-2.5 pb-0.5 text-xs font-semibold text-muted-foreground">
+              <span className="tabular-nums text-foreground">12 terms</span>
+              <span className="text-subtle-foreground">Preview</span>
             </div>
           </div>
-          <p className="mt-3 hidden text-xs leading-relaxed text-[#7a82a5] lg:block">
+          <p className="mt-3 hidden text-xs leading-relaxed text-subtle-foreground lg:block">
             Covers appear on set cards in your library. Study modes are unchanged.
           </p>
         </div>
@@ -116,7 +116,7 @@ export function SetCoverModal({
         <div className="mt-5 space-y-5 sm:mt-6 sm:space-y-6 lg:mt-0">
           {/* Color presets */}
           <div>
-            <p className="text-xs font-bold uppercase tracking-wide text-[#7a82a5]">Colors</p>
+            <p className="text-xs font-bold uppercase tracking-wide text-subtle-foreground">Colors</p>
             <div
               className="mt-2 grid grid-cols-3 gap-2 sm:mt-2.5 sm:grid-cols-4 sm:gap-2.5 lg:grid-cols-3 xl:grid-cols-4"
               role="listbox"
@@ -134,8 +134,8 @@ export function SetCoverModal({
                     className={cn(
                       'group relative flex min-h-11 flex-col overflow-hidden rounded-2xl border-2 text-left transition-colors',
                       selected
-                        ? 'border-[#4255ff] ring-2 ring-[#4255ff]/20'
-                        : 'border-transparent hover:border-[#c9cce0]',
+                        ? 'border-ring ring-2 ring-ring/20'
+                        : 'border-transparent hover:border-border-strong',
                     )}
                   >
                     <span
@@ -143,12 +143,12 @@ export function SetCoverModal({
                       style={{ background: preset.swatch }}
                     >
                       {selected ? (
-                        <span className="absolute right-1.5 top-1.5 flex size-5 items-center justify-center rounded-full bg-[#4255ff] text-white">
+                        <span className="absolute right-1.5 top-1.5 flex size-5 items-center justify-center rounded-full bg-primary text-primary-foreground">
                           <Check className="size-3" strokeWidth={3} />
                         </span>
                       ) : null}
                     </span>
-                    <span className="bg-[#f6f7fb] px-2 py-1.5 text-[11px] font-semibold text-[#303545] sm:text-xs">
+                    <span className="bg-background px-2 py-1.5 text-[11px] font-semibold text-foreground sm:text-xs">
                       {preset.label}
                     </span>
                   </button>
@@ -159,12 +159,12 @@ export function SetCoverModal({
 
           {/* Custom color */}
           <div>
-            <p className="text-xs font-bold uppercase tracking-wide text-[#7a82a5]">Custom color</p>
-            <div className="mt-2 flex items-center gap-3 rounded-2xl border border-[#edeff4] bg-[#f6f7fb]/60 p-3 sm:mt-2.5 sm:p-3.5">
+            <p className="text-xs font-bold uppercase tracking-wide text-subtle-foreground">Custom color</p>
+            <div className="mt-2 flex items-center gap-3 rounded-2xl border border-border bg-background/60 p-3 sm:mt-2.5 sm:p-3.5">
               <label
                 className={cn(
                   'relative flex size-12 shrink-0 cursor-pointer overflow-hidden rounded-2xl border-2 sm:size-14',
-                  customSelected ? 'border-[#4255ff] ring-2 ring-[#4255ff]/20' : 'border-[#edeff4]',
+                  customSelected ? 'border-ring ring-2 ring-ring/20' : 'border-border',
                 )}
               >
                 <input
@@ -181,8 +181,8 @@ export function SetCoverModal({
                 <span className="block size-full" style={{ background: customHex }} />
               </label>
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-[#303545]">Solid color</p>
-                <p className="text-xs text-[#646f90]">
+                <p className="text-sm font-semibold text-foreground">Solid color</p>
+                <p className="text-xs text-muted-foreground">
                   {customHex.toUpperCase()}
                   {customSelected ? ' - selected' : ''}
                 </p>
@@ -200,7 +200,7 @@ export function SetCoverModal({
 
           {/* Icon picker */}
           <div>
-            <p className="text-xs font-bold uppercase tracking-wide text-[#7a82a5]">Icon</p>
+            <p className="text-xs font-bold uppercase tracking-wide text-subtle-foreground">Icon</p>
             <div
               className="mt-2 grid grid-cols-4 gap-2 sm:grid-cols-5 lg:grid-cols-4 xl:grid-cols-5"
               role="listbox"
@@ -219,19 +219,19 @@ export function SetCoverModal({
                     className={cn(
                       'flex flex-col items-center gap-1 rounded-2xl border-2 p-2.5 transition-colors sm:p-3',
                       selected
-                        ? 'border-[#4255ff] bg-[#edefff] ring-2 ring-[#4255ff]/20'
-                        : 'border-[#edeff4] bg-[#f6f7fb]/60 hover:border-[#c9cce0] hover:bg-[#f6f7fb]',
+                        ? 'border-ring bg-brand-soft ring-2 ring-ring/20'
+                        : 'border-border bg-background/60 hover:border-border-strong hover:bg-background',
                     )}
                   >
                     <Icon
                       className="size-5 sm:size-6"
                       strokeWidth={selected ? 2.5 : 1.75}
-                      style={{ color: selected ? '#4255ff' : '#646f90' }}
+                      style={{ color: selected ? 'var(--brand)' : 'var(--muted-foreground)' }}
                     />
                     <span
                       className={cn(
                         'text-[10px] font-semibold leading-tight',
-                        selected ? 'text-[#4255ff]' : 'text-[#7a82a5]',
+                        selected ? 'text-primary' : 'text-subtle-foreground',
                       )}
                     >
                       {ci.label}
