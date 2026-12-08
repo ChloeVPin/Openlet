@@ -114,25 +114,6 @@ function SignIn() {
               )}
             </Button>
           </div>
-
-          <p className="mt-6 text-xs text-[#9aa0b4]">
-            By signing in, you agree to our{' '}
-            <a
-              href="/legal/terms"
-              target="_blank"
-              className="font-semibold text-[#4255ff] hover:underline"
-            >
-              Terms
-            </a>{' '}
-            and{' '}
-            <a
-              href="/legal/privacy"
-              target="_blank"
-              className="font-semibold text-[#4255ff] hover:underline"
-            >
-              Privacy Policy
-            </a>
-          </p>
         </div>
       </div>
     </div>
