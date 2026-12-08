@@ -1176,12 +1176,6 @@ function Footer() {
           <a href="/signin" className="hover:text-white">
             Log in
           </a>
-          <a href="/legal/terms" className="hover:text-white">
-            Terms
-          </a>
-          <a href="/legal/privacy" className="hover:text-white">
-            Privacy
-          </a>
           <a href="https://github.com/chloevpin/openlet" className="hover:text-white">
             GitHub
           </a>

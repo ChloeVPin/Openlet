@@ -16,8 +16,6 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as CreateRouteImport } from './routes/create'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PublicIdRouteImport } from './routes/public.$id'
-import { Route as LegalTermsRouteImport } from './routes/legal.terms'
-import { Route as LegalPrivacyRouteImport } from './routes/legal.privacy'
 import { Route as FolderIdRouteImport } from './routes/folder.$id'
 import { Route as ClassIdRouteImport } from './routes/class.$id'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
@@ -71,16 +69,6 @@ const IndexRoute = IndexRouteImport.update({
 const PublicIdRoute = PublicIdRouteImport.update({
   id: '/public/$id',
   path: '/public/$id',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LegalTermsRoute = LegalTermsRouteImport.update({
-  id: '/legal/terms',
-  path: '/legal/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LegalPrivacyRoute = LegalPrivacyRouteImport.update({
-  id: '/legal/privacy',
-  path: '/legal/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FolderIdRoute = FolderIdRouteImport.update({
@@ -192,8 +180,6 @@ export interface FileRoutesByFullPath {
   '/auth/callback': typeof AuthCallbackRoute
   '/class/$id': typeof ClassIdRoute
   '/folder/$id': typeof FolderIdRoute
-  '/legal/privacy': typeof LegalPrivacyRoute
-  '/legal/terms': typeof LegalTermsRoute
   '/public/$id': typeof PublicIdRoute
   '/api/classes/$id': typeof ApiClassesIdRoute
   '/api/folders/$id': typeof ApiFoldersIdRoute
@@ -222,8 +208,6 @@ export interface FileRoutesByTo {
   '/auth/callback': typeof AuthCallbackRoute
   '/class/$id': typeof ClassIdRoute
   '/folder/$id': typeof FolderIdRoute
-  '/legal/privacy': typeof LegalPrivacyRoute
-  '/legal/terms': typeof LegalTermsRoute
   '/public/$id': typeof PublicIdRoute
   '/api/classes/$id': typeof ApiClassesIdRoute
   '/api/folders/$id': typeof ApiFoldersIdRoute
@@ -253,8 +237,6 @@ export interface FileRoutesById {
   '/auth/callback': typeof AuthCallbackRoute
   '/class/$id': typeof ClassIdRoute
   '/folder/$id': typeof FolderIdRoute
-  '/legal/privacy': typeof LegalPrivacyRoute
-  '/legal/terms': typeof LegalTermsRoute
   '/public/$id': typeof PublicIdRoute
   '/api/classes/$id': typeof ApiClassesIdRoute
   '/api/folders/$id': typeof ApiFoldersIdRoute
@@ -285,8 +267,6 @@ export interface FileRouteTypes {
     | '/auth/callback'
     | '/class/$id'
     | '/folder/$id'
-    | '/legal/privacy'
-    | '/legal/terms'
     | '/public/$id'
     | '/api/classes/$id'
     | '/api/folders/$id'
@@ -315,8 +295,6 @@ export interface FileRouteTypes {
     | '/auth/callback'
     | '/class/$id'
     | '/folder/$id'
-    | '/legal/privacy'
-    | '/legal/terms'
     | '/public/$id'
     | '/api/classes/$id'
     | '/api/folders/$id'
@@ -345,8 +323,6 @@ export interface FileRouteTypes {
     | '/auth/callback'
     | '/class/$id'
     | '/folder/$id'
-    | '/legal/privacy'
-    | '/legal/terms'
     | '/public/$id'
     | '/api/classes/$id'
     | '/api/folders/$id'
@@ -376,8 +352,6 @@ export interface RootRouteChildren {
   AuthCallbackRoute: typeof AuthCallbackRoute
   ClassIdRoute: typeof ClassIdRoute
   FolderIdRoute: typeof FolderIdRoute
-  LegalPrivacyRoute: typeof LegalPrivacyRoute
-  LegalTermsRoute: typeof LegalTermsRoute
   PublicIdRoute: typeof PublicIdRoute
   ApiClassesIdRoute: typeof ApiClassesIdRoute
   ApiFoldersIdRoute: typeof ApiFoldersIdRoute
@@ -442,20 +416,6 @@ declare module '@tanstack/react-router' {
       path: '/public/$id'
       fullPath: '/public/$id'
       preLoaderRoute: typeof PublicIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/legal/terms': {
-      id: '/legal/terms'
-      path: '/legal/terms'
-      fullPath: '/legal/terms'
-      preLoaderRoute: typeof LegalTermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/legal/privacy': {
-      id: '/legal/privacy'
-      path: '/legal/privacy'
-      fullPath: '/legal/privacy'
-      preLoaderRoute: typeof LegalPrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/folder/$id': {
@@ -619,8 +579,6 @@ const rootRouteChildren: RootRouteChildren = {
   AuthCallbackRoute: AuthCallbackRoute,
   ClassIdRoute: ClassIdRoute,
   FolderIdRoute: FolderIdRoute,
-  LegalPrivacyRoute: LegalPrivacyRoute,
-  LegalTermsRoute: LegalTermsRoute,
   PublicIdRoute: PublicIdRoute,
   ApiClassesIdRoute: ApiClassesIdRoute,
   ApiFoldersIdRoute: ApiFoldersIdRoute,

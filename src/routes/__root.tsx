@@ -341,12 +341,6 @@ function Footer() {
           &copy; {new Date().getFullYear()} Openlet
         </span>
         <nav className="flex flex-wrap items-center gap-x-5 gap-y-1 text-xs font-semibold text-subtle-foreground">
-          <a href="/legal/terms" className="hover:text-foreground">
-            Terms
-          </a>
-          <a href="/legal/privacy" className="hover:text-foreground">
-            Privacy
-          </a>
           <a href="https://github.com/chloevpin/openlet" className="hover:text-foreground">
             GitHub
           </a>

@@ -25,7 +25,7 @@ pnpm start      # production server
 
 ## Documentation
 
-Database changes live in `drizzle/`. Source routes are in `src/routes/`, the data layer in `lib/`, and the FSRS implementation in `lib/fsrs.ts`. [SECURITY.md](SECURITY.md) covers security reports.
+Database changes live in `drizzle/`. Source routes are in `src/routes/`, the data layer in `lib/`, and the FSRS implementation in `lib/fsrs.ts`. [SECURITY.md](SECURITY.md) covers security reports. Terms of service and a privacy policy are the responsibility of each instance operator.
 
 ## License
 
