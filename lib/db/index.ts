@@ -7,15 +7,15 @@ let _db: PostgresJsDatabase<typeof schema> | null = null
 let _client: ReturnType<typeof postgres> | null = null
 
 /**
- * Lazily initialised DB client so Vercel serverless cold starts don't
- * crash at import-time when env vars aren't available yet.
+ * Lazily initialised DB client so importing this module never touches env
+ * vars or opens a connection at import/build time.
  */
 export function getDb(): PostgresJsDatabase<typeof schema> {
   if (_db) return _db
-  // Prefer the Supabase Vercel integration's pooler URL (IPv4).
-  // Falls back to DATABASE_URL for local dev or manual setups.
-  const url = process.env.POSTGRES_URL || process.env.DATABASE_URL
-  if (!url) throw new Error('POSTGRES_URL or DATABASE_URL environment variable is required')
+  // Prefer a pooled connection URL when the host provides one (PgBouncer,
+  // Supabase pooler); plain Postgres works too.
+  const url = process.env.DATABASE_URL
+  if (!url) throw new Error('DATABASE_URL environment variable is required')
 
   const isPooler = /:6543\b|pooler\.supabase/i.test(url)
   _client = postgres(url, {

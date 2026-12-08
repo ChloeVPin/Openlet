@@ -2,32 +2,30 @@
 
 # Openlet
 
-Free, open-source flashcards with FSRS spaced repetition. Study modes, deck import, folders, classes, public sharing, and account-backed sync, without the paywall.
+Self-hosted, open-source flashcards with FSRS spaced repetition. Study modes, deck import, folders, classes, public sharing, and account-backed sync, without the paywall.
 
-## Run
+There is no official hosted instance: run your own copy anywhere that runs Node.js.
+
+## Install
 
 ```sh
 pnpm install
 cp .env.example .env
-pnpm dev
 ```
 
-Needs Node.js 20 or newer, pnpm, and a Supabase project. Fill in the database and Supabase values from [`.env.example`](.env.example) before using accounts or sync.
+Fill in the Postgres and Supabase values in `.env`. Needs Node.js 20 or newer and pnpm.
 
-## Build and test
+## Run
 
 ```sh
+pnpm dev        # development server
 pnpm build
-pnpm lint
-pnpm test
-pnpm format:check
+pnpm start      # production server
 ```
 
-Database changes live in [`drizzle/`](drizzle/). Apply them only to the intended Supabase project.
+## Documentation
 
-## Docs
-
-Source routes are in `src/routes/`, the data layer in `lib/`, and the FSRS implementation in `lib/fsrs.ts`. [SECURITY.md](SECURITY.md) covers security reports.
+Database changes live in `drizzle/`. Source routes are in `src/routes/`, the data layer in `lib/`, and the FSRS implementation in `lib/fsrs.ts`. [SECURITY.md](SECURITY.md) covers security reports.
 
 ## License
 
