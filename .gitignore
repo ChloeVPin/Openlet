@@ -15,9 +15,7 @@ tsconfig.tsbuildinfo
 .codex/
 tests/.auth/
 
-tests/
 scripts/
-vitest.config.ts
 .prettierrc
 .prettierignore
 tsconfig.tsbuildinfo
