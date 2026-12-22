@@ -49,8 +49,7 @@ export function createClient() {
 
   function flushCookies() {
     if (pendingCookies.length > 0) {
-      // One Set-Cookie header per cookie. setResponseHeaders (plural) would join
-      // the array into a single header, which browsers read as one broken cookie.
+      // One Set-Cookie header per cookie: a large session is split over several.
       setResponseHeader('set-cookie', pendingCookies)
       pendingCookies.length = 0
     }

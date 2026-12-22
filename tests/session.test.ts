@@ -1,24 +1,25 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { requestHandler } from '@tanstack/react-start/server'
+import { createServerEntry, getResponseHeaders } from '@tanstack/react-start/server'
 import { createClient } from '../src/lib/supabase/server'
 
 const inOneHour = () => Math.floor(Date.now() / 1000) + 3600
 const encode = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url')
 
-/** Asks the app who is signed in, inside a real server request. */
+/** Asks the app who is signed in, inside a real server request, and collects the cookies it sets. */
 async function getUser(cookie: string) {
   let user: unknown
-  const handler = requestHandler(async () => {
-    const { supabase, flushCookies } = createClient()
-    user = (await supabase.auth.getUser()).data.user
-    flushCookies()
-    return new Response('ok')
+  let cookies: string[] = []
+  const entry = createServerEntry({
+    fetch: async () => {
+      const { supabase, flushCookies } = createClient()
+      user = (await supabase.auth.getUser()).data.user
+      flushCookies()
+      cookies = getResponseHeaders().getSetCookie()
+      return new Response('ok')
+    },
   })
-  const response = await handler(
-    new Request('http://localhost:3000/', { headers: { cookie } }),
-    {},
-  )
-  return { user, response }
+  await entry.fetch(new Request('http://localhost:3000/', { headers: { cookie } }))
+  return { user, cookies }
 }
 
 beforeEach(() => {
@@ -72,7 +73,7 @@ describe('a Supabase session too large for one cookie', () => {
     const first = await getUser(`${cookieName}=${expired}`)
     expect(first.user).toMatchObject({ id: user.id })
 
-    const cookies = first.response.headers.getSetCookie().map((c) => c.split(';')[0])
+    const cookies = first.cookies.map((c) => c.split(';')[0])
     const written = cookies.filter((c) => !c.endsWith('=')).map((c) => c.split('=')[0])
     expect(written).toEqual([`${cookieName}.0`, `${cookieName}.1`, `${cookieName}.2`])
 

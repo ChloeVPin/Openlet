@@ -13,7 +13,7 @@ pnpm install
 cp .env.example .env
 ```
 
-Fill in the Postgres and Supabase values in `.env`. Needs Node.js 20 or newer and pnpm.
+Fill in the Postgres and Supabase values in `.env`. Needs Node.js 22.13 or newer and pnpm.
 
 ## Run
 
