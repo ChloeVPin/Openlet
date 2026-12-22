@@ -3,6 +3,8 @@ export interface Card {
   term: string
   definition: string
   position: number
+  /** Only sent to signed-in readers. */
+  isStarred?: boolean
 }
 
 export interface CardInput {
