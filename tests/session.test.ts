@@ -42,3 +42,43 @@ describe('a forged openlet_session cookie', () => {
     expect(user).toBeNull()
   })
 })
+
+describe('a Supabase session too large for one cookie', () => {
+  // Supabase names its cookie after the first part of the project's host name.
+  const cookieName = 'sb-supabase-auth-token'
+  const user = { id: 'user-1', email: 'user@example.com', user_metadata: { bio: 'x'.repeat(6000) } }
+  const session = (accessToken: string, expiresAt: number) => ({
+    access_token: accessToken,
+    refresh_token: `${accessToken}-refresh`,
+    token_type: 'bearer',
+    expires_in: 3600,
+    expires_at: expiresAt,
+    user,
+  })
+
+  it('is refreshed as separate cookies that still sign the user in', async () => {
+    const requests: string[] = []
+    vi.stubGlobal('fetch', async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input instanceof Request ? input.url : input)
+      requests.push(new URL(url).pathname)
+      if (url.includes('/auth/v1/token')) return Response.json(session('fresh', inOneHour()))
+      const token = new Headers(init?.headers).get('authorization')
+      return token === 'Bearer fresh'
+        ? Response.json(user)
+        : Response.json({ message: 'bad token' }, { status: 401 })
+    })
+
+    const expired = `base64-${encode({ ...session('stale', 1), user: null })}`
+    const first = await getUser(`${cookieName}=${expired}`)
+    expect(first.user).toMatchObject({ id: user.id })
+
+    const cookies = first.response.headers.getSetCookie().map((c) => c.split(';')[0])
+    const written = cookies.filter((c) => !c.endsWith('=')).map((c) => c.split('=')[0])
+    expect(written).toEqual([`${cookieName}.0`, `${cookieName}.1`, `${cookieName}.2`])
+
+    requests.length = 0
+    const second = await getUser(cookies.join('; '))
+    expect(second.user).toMatchObject({ id: user.id })
+    expect(requests).toEqual(['/auth/v1/user'])
+  })
+})

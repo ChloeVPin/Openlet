@@ -1,5 +1,5 @@
 import { createServerClient } from '@supabase/ssr'
-import { getRequestHeaders, setResponseHeaders } from '@tanstack/react-start/server'
+import { getRequestHeaders, setResponseHeader } from '@tanstack/react-start/server'
 import type { CookieOptions } from '@supabase/ssr'
 
 /**
@@ -49,9 +49,9 @@ export function createClient() {
 
   function flushCookies() {
     if (pendingCookies.length > 0) {
-      // Pass the pendingCookies array directly. TanStack Start / Nitro
-      // will correctly output multiple Set-Cookie headers.
-      setResponseHeaders({ 'set-cookie': pendingCookies } as any)
+      // One Set-Cookie header per cookie. setResponseHeaders (plural) would join
+      // the array into a single header, which browsers read as one broken cookie.
+      setResponseHeader('set-cookie', pendingCookies)
       pendingCookies.length = 0
     }
   }
