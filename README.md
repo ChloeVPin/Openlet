@@ -1,31 +1,45 @@
-<img src="public/icon.svg" alt="Openlet" width="64">
+<img src="public/icon.svg" alt="" width="64">
 
 # Openlet
 
-Self-hosted, open-source flashcards with FSRS spaced repetition. Study modes, deck import, folders, classes, public sharing, and account-backed sync, without the paywall.
+Flashcards you host yourself, that come back just before you forget them.
 
-There is no official hosted instance: run your own copy anywhere that runs Node.js.
+![The Openlet library: the next card on top with a button to study 24 due cards, and a list of sets below](docs/library.webp)
 
-## Install
+Type your cards or import them, then study what is due. How well you knew a card decides when you see it again. To practice in between, turn the cards, write the answers, take a test or match pairs.
+
+## Run it
+
+You need [Node.js](https://nodejs.org) 24 or newer, [pnpm](https://pnpm.io/installation) and a free [Supabase](https://supabase.com) project, which handles sign-in and can hold the database.
 
 ```sh
+git clone https://github.com/ChloeVPin/Openlet.git
+cd Openlet
 pnpm install
-cp .env.example .env
-```
-
-Fill in the Postgres and Supabase values in `.env`. Needs Node.js 22.13 or newer and pnpm.
-
-## Run
-
-```sh
-pnpm dev        # development server
+cp .env.example .env    # fill in the three values from Supabase
+pnpm db:migrate
 pnpm build
-pnpm start      # production server
+pnpm start
 ```
 
-## Documentation
+In Supabase, under Authentication > URL Configuration, add `http://localhost:3000/auth/callback` to the Redirect URLs. Then open [localhost:3000](http://localhost:3000) and create an account.
 
-Database changes live in `drizzle/`. Source routes are in `src/routes/`, the data layer in `lib/`, and the FSRS implementation in `lib/fsrs.ts`. [SECURITY.md](SECURITY.md) covers security reports. Terms of service and a privacy policy are the responsibility of each instance operator.
+If a setting is missing, the page says which one. [Setting up](docs/setup.md) goes through every step, with Google sign-in, your own address and your own Postgres.
+
+## Study
+
+Space shows the answer. Then 1, 2, 3 and 4 stand for Again, Hard, Good and Easy, and each button says when the card will be back. Every answer is saved at once.
+
+## More
+
+- [Setting up](docs/setup.md), and moving from an older version
+- [Cards](docs/cards.md): importing, sharing and how the timing works
+- [Working on Openlet](docs/development.md)
+- [Reporting a security problem](SECURITY.md)
+
+## Credits
+
+Timing by [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs) (MIT). Icons by [Hugeicons](https://hugeicons.com) (MIT). [Figtree](https://github.com/erikdkennedy/figtree) by Erik Kennedy (OFL).
 
 ## License
 
