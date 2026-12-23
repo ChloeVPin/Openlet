@@ -26,6 +26,8 @@ export function parseCards(text: string, fileName = ''): Pair[] {
     .filter(({ term }) => term)
 }
 
+const ENTITIES: Record<string, string> = { nbsp: ' ', lt: '<', gt: '>', amp: '&' }
+
 /** Anki puts notes about the file on top, like "#html:true", and writes HTML in the cards. */
 function fromAnki(text: string): string {
   const head = /^(#[a-z ]+:.*\n)+/.exec(text)?.[0]
@@ -34,11 +36,7 @@ function fromAnki(text: string): string {
   if (!head.includes('#html:true')) return body
   return body
     .replace(/<br\s*\/?>|<\/div>(?=.)/gi, ' ')
-    .replace(/<[^>\n]*>|</g, '')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&amp;/g, '&')
+    .replace(/<[^>\n]*>|<|&(nbsp|lt|gt|amp);/g, (_, name: string) => ENTITIES[name] ?? '')
 }
 
 /** European spreadsheets write semicolons. */
