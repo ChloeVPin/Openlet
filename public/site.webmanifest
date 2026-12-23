@@ -1,11 +1,11 @@
 {
   "name": "Openlet",
   "short_name": "Openlet",
-  "description": "Free open-source flashcards and study tools",
+  "description": "Flashcards that come back just before you forget them.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f6f7fb",
-  "theme_color": "#4255ff",
+  "background_color": "#f5f5f5",
+  "theme_color": "#f5f5f5",
   "lang": "en",
   "icons": [
     {

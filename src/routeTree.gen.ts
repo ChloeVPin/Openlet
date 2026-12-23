@@ -12,29 +12,17 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CreateRouteImport } from './routes/create'
 import { Route as DashboardRouteImport } from './routes/dashboard'
-import { Route as ImportRouteImport } from './routes/import'
 import { Route as SigninRouteImport } from './routes/signin'
 import { Route as SignupRouteImport } from './routes/signup'
-import { Route as ApiAnalyticsRouteImport } from './routes/api/analytics'
-import { Route as ApiCardMetadataRouteImport } from './routes/api/card-metadata'
-import { Route as ApiDashboardRouteImport } from './routes/api/dashboard'
+import { Route as StudyRouteImport } from './routes/study'
 import { Route as AuthCallbackRouteImport } from './routes/auth.callback'
-import { Route as ClassIdRouteImport } from './routes/class.$id'
 import { Route as FolderIdRouteImport } from './routes/folder.$id'
 import { Route as PublicIdRouteImport } from './routes/public.$id'
-import { Route as ApiClassesIdRouteImport } from './routes/api/classes.$id'
-import { Route as ApiFoldersIdRouteImport } from './routes/api/folders.$id'
-import { Route as ApiSetsIdRouteImport } from './routes/api/sets.$id'
-import { Route as ApiSetsDiscoverRouteImport } from './routes/api/sets.discover'
-import { Route as ApiSetsSearchRouteImport } from './routes/api/sets.search'
 import { Route as SetIdIndexRouteImport } from './routes/set.$id.index'
+import { Route as SetIdModeRouteImport } from './routes/set.$id.$mode'
 import { Route as SetIdEditRouteImport } from './routes/set.$id.edit'
-import { Route as SetIdFlashcardsRouteImport } from './routes/set.$id.flashcards'
 import { Route as SetIdLearnRouteImport } from './routes/set.$id.learn'
-import { Route as SetIdMatchRouteImport } from './routes/set.$id.match'
-import { Route as SetIdTestRouteImport } from './routes/set.$id.test'
-import { Route as SetIdWriteRouteImport } from './routes/set.$id.write'
-import { Route as ApiSetsIdExportCsvRouteImport } from './routes/api/sets.$id.export.csv'
+import { Route as ApiSetsIdCsvRouteImport } from './routes/api/sets.$id.csv'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -51,11 +39,6 @@ const DashboardRoute = DashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ImportRoute = ImportRouteImport.update({
-  id: '/import',
-  path: '/import',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SigninRoute = SigninRouteImport.update({
   id: '/signin',
   path: '/signin',
@@ -66,29 +49,14 @@ const SignupRoute = SignupRouteImport.update({
   path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiAnalyticsRoute = ApiAnalyticsRouteImport.update({
-  id: '/api/analytics',
-  path: '/api/analytics',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiCardMetadataRoute = ApiCardMetadataRouteImport.update({
-  id: '/api/card-metadata',
-  path: '/api/card-metadata',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiDashboardRoute = ApiDashboardRouteImport.update({
-  id: '/api/dashboard',
-  path: '/api/dashboard',
+const StudyRoute = StudyRouteImport.update({
+  id: '/study',
+  path: '/study',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthCallbackRoute = AuthCallbackRouteImport.update({
   id: '/auth/callback',
   path: '/auth/callback',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ClassIdRoute = ClassIdRouteImport.update({
-  id: '/class/$id',
-  path: '/class/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FolderIdRoute = FolderIdRouteImport.update({
@@ -101,34 +69,14 @@ const PublicIdRoute = PublicIdRouteImport.update({
   path: '/public/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiClassesIdRoute = ApiClassesIdRouteImport.update({
-  id: '/api/classes/$id',
-  path: '/api/classes/$id',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiFoldersIdRoute = ApiFoldersIdRouteImport.update({
-  id: '/api/folders/$id',
-  path: '/api/folders/$id',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiSetsIdRoute = ApiSetsIdRouteImport.update({
-  id: '/api/sets/$id',
-  path: '/api/sets/$id',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiSetsDiscoverRoute = ApiSetsDiscoverRouteImport.update({
-  id: '/api/sets/discover',
-  path: '/api/sets/discover',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiSetsSearchRoute = ApiSetsSearchRouteImport.update({
-  id: '/api/sets/search',
-  path: '/api/sets/search',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SetIdIndexRoute = SetIdIndexRouteImport.update({
   id: '/set/$id/',
   path: '/set/$id/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SetIdModeRoute = SetIdModeRouteImport.update({
+  id: '/set/$id/$mode',
+  path: '/set/$id/$mode',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SetIdEditRoute = SetIdEditRouteImport.update({
@@ -136,121 +84,65 @@ const SetIdEditRoute = SetIdEditRouteImport.update({
   path: '/set/$id/edit',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SetIdFlashcardsRoute = SetIdFlashcardsRouteImport.update({
-  id: '/set/$id/flashcards',
-  path: '/set/$id/flashcards',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SetIdLearnRoute = SetIdLearnRouteImport.update({
   id: '/set/$id/learn',
   path: '/set/$id/learn',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SetIdMatchRoute = SetIdMatchRouteImport.update({
-  id: '/set/$id/match',
-  path: '/set/$id/match',
+const ApiSetsIdCsvRoute = ApiSetsIdCsvRouteImport.update({
+  id: '/api/sets/$id/csv',
+  path: '/api/sets/$id/csv',
   getParentRoute: () => rootRouteImport,
-} as any)
-const SetIdTestRoute = SetIdTestRouteImport.update({
-  id: '/set/$id/test',
-  path: '/set/$id/test',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SetIdWriteRoute = SetIdWriteRouteImport.update({
-  id: '/set/$id/write',
-  path: '/set/$id/write',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ApiSetsIdExportCsvRoute = ApiSetsIdExportCsvRouteImport.update({
-  id: '/export/csv',
-  path: '/export/csv',
-  getParentRoute: () => ApiSetsIdRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/create': typeof CreateRoute
   '/dashboard': typeof DashboardRoute
-  '/import': typeof ImportRoute
   '/signin': typeof SigninRoute
   '/signup': typeof SignupRoute
-  '/api/analytics': typeof ApiAnalyticsRoute
-  '/api/card-metadata': typeof ApiCardMetadataRoute
-  '/api/dashboard': typeof ApiDashboardRoute
+  '/study': typeof StudyRoute
   '/auth/callback': typeof AuthCallbackRoute
-  '/class/$id': typeof ClassIdRoute
   '/folder/$id': typeof FolderIdRoute
   '/public/$id': typeof PublicIdRoute
-  '/api/classes/$id': typeof ApiClassesIdRoute
-  '/api/folders/$id': typeof ApiFoldersIdRoute
-  '/api/sets/$id': typeof ApiSetsIdRouteWithChildren
-  '/api/sets/discover': typeof ApiSetsDiscoverRoute
-  '/api/sets/search': typeof ApiSetsSearchRoute
+  '/set/$id/$mode': typeof SetIdModeRoute
   '/set/$id/edit': typeof SetIdEditRoute
-  '/set/$id/flashcards': typeof SetIdFlashcardsRoute
   '/set/$id/learn': typeof SetIdLearnRoute
-  '/set/$id/match': typeof SetIdMatchRoute
-  '/set/$id/test': typeof SetIdTestRoute
-  '/set/$id/write': typeof SetIdWriteRoute
   '/set/$id/': typeof SetIdIndexRoute
-  '/api/sets/$id/export/csv': typeof ApiSetsIdExportCsvRoute
+  '/api/sets/$id/csv': typeof ApiSetsIdCsvRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/create': typeof CreateRoute
   '/dashboard': typeof DashboardRoute
-  '/import': typeof ImportRoute
   '/signin': typeof SigninRoute
   '/signup': typeof SignupRoute
-  '/api/analytics': typeof ApiAnalyticsRoute
-  '/api/card-metadata': typeof ApiCardMetadataRoute
-  '/api/dashboard': typeof ApiDashboardRoute
+  '/study': typeof StudyRoute
   '/auth/callback': typeof AuthCallbackRoute
-  '/class/$id': typeof ClassIdRoute
   '/folder/$id': typeof FolderIdRoute
   '/public/$id': typeof PublicIdRoute
-  '/api/classes/$id': typeof ApiClassesIdRoute
-  '/api/folders/$id': typeof ApiFoldersIdRoute
-  '/api/sets/$id': typeof ApiSetsIdRouteWithChildren
-  '/api/sets/discover': typeof ApiSetsDiscoverRoute
-  '/api/sets/search': typeof ApiSetsSearchRoute
+  '/set/$id/$mode': typeof SetIdModeRoute
   '/set/$id/edit': typeof SetIdEditRoute
-  '/set/$id/flashcards': typeof SetIdFlashcardsRoute
   '/set/$id/learn': typeof SetIdLearnRoute
-  '/set/$id/match': typeof SetIdMatchRoute
-  '/set/$id/test': typeof SetIdTestRoute
-  '/set/$id/write': typeof SetIdWriteRoute
   '/set/$id': typeof SetIdIndexRoute
-  '/api/sets/$id/export/csv': typeof ApiSetsIdExportCsvRoute
+  '/api/sets/$id/csv': typeof ApiSetsIdCsvRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/create': typeof CreateRoute
   '/dashboard': typeof DashboardRoute
-  '/import': typeof ImportRoute
   '/signin': typeof SigninRoute
   '/signup': typeof SignupRoute
-  '/api/analytics': typeof ApiAnalyticsRoute
-  '/api/card-metadata': typeof ApiCardMetadataRoute
-  '/api/dashboard': typeof ApiDashboardRoute
+  '/study': typeof StudyRoute
   '/auth/callback': typeof AuthCallbackRoute
-  '/class/$id': typeof ClassIdRoute
   '/folder/$id': typeof FolderIdRoute
   '/public/$id': typeof PublicIdRoute
-  '/api/classes/$id': typeof ApiClassesIdRoute
-  '/api/folders/$id': typeof ApiFoldersIdRoute
-  '/api/sets/$id': typeof ApiSetsIdRouteWithChildren
-  '/api/sets/discover': typeof ApiSetsDiscoverRoute
-  '/api/sets/search': typeof ApiSetsSearchRoute
+  '/set/$id/$mode': typeof SetIdModeRoute
   '/set/$id/edit': typeof SetIdEditRoute
-  '/set/$id/flashcards': typeof SetIdFlashcardsRoute
   '/set/$id/learn': typeof SetIdLearnRoute
-  '/set/$id/match': typeof SetIdMatchRoute
-  '/set/$id/test': typeof SetIdTestRoute
-  '/set/$id/write': typeof SetIdWriteRoute
   '/set/$id/': typeof SetIdIndexRoute
-  '/api/sets/$id/export/csv': typeof ApiSetsIdExportCsvRoute
+  '/api/sets/$id/csv': typeof ApiSetsIdCsvRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -258,113 +150,66 @@ export interface FileRouteTypes {
     | '/'
     | '/create'
     | '/dashboard'
-    | '/import'
     | '/signin'
     | '/signup'
-    | '/api/analytics'
-    | '/api/card-metadata'
-    | '/api/dashboard'
+    | '/study'
     | '/auth/callback'
-    | '/class/$id'
     | '/folder/$id'
     | '/public/$id'
-    | '/api/classes/$id'
-    | '/api/folders/$id'
-    | '/api/sets/$id'
-    | '/api/sets/discover'
-    | '/api/sets/search'
+    | '/set/$id/$mode'
     | '/set/$id/edit'
-    | '/set/$id/flashcards'
     | '/set/$id/learn'
-    | '/set/$id/match'
-    | '/set/$id/test'
-    | '/set/$id/write'
     | '/set/$id/'
-    | '/api/sets/$id/export/csv'
+    | '/api/sets/$id/csv'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/create'
     | '/dashboard'
-    | '/import'
     | '/signin'
     | '/signup'
-    | '/api/analytics'
-    | '/api/card-metadata'
-    | '/api/dashboard'
+    | '/study'
     | '/auth/callback'
-    | '/class/$id'
     | '/folder/$id'
     | '/public/$id'
-    | '/api/classes/$id'
-    | '/api/folders/$id'
-    | '/api/sets/$id'
-    | '/api/sets/discover'
-    | '/api/sets/search'
+    | '/set/$id/$mode'
     | '/set/$id/edit'
-    | '/set/$id/flashcards'
     | '/set/$id/learn'
-    | '/set/$id/match'
-    | '/set/$id/test'
-    | '/set/$id/write'
     | '/set/$id'
-    | '/api/sets/$id/export/csv'
+    | '/api/sets/$id/csv'
   id:
     | '__root__'
     | '/'
     | '/create'
     | '/dashboard'
-    | '/import'
     | '/signin'
     | '/signup'
-    | '/api/analytics'
-    | '/api/card-metadata'
-    | '/api/dashboard'
+    | '/study'
     | '/auth/callback'
-    | '/class/$id'
     | '/folder/$id'
     | '/public/$id'
-    | '/api/classes/$id'
-    | '/api/folders/$id'
-    | '/api/sets/$id'
-    | '/api/sets/discover'
-    | '/api/sets/search'
+    | '/set/$id/$mode'
     | '/set/$id/edit'
-    | '/set/$id/flashcards'
     | '/set/$id/learn'
-    | '/set/$id/match'
-    | '/set/$id/test'
-    | '/set/$id/write'
     | '/set/$id/'
-    | '/api/sets/$id/export/csv'
+    | '/api/sets/$id/csv'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CreateRoute: typeof CreateRoute
   DashboardRoute: typeof DashboardRoute
-  ImportRoute: typeof ImportRoute
   SigninRoute: typeof SigninRoute
   SignupRoute: typeof SignupRoute
-  ApiAnalyticsRoute: typeof ApiAnalyticsRoute
-  ApiCardMetadataRoute: typeof ApiCardMetadataRoute
-  ApiDashboardRoute: typeof ApiDashboardRoute
+  StudyRoute: typeof StudyRoute
   AuthCallbackRoute: typeof AuthCallbackRoute
-  ClassIdRoute: typeof ClassIdRoute
   FolderIdRoute: typeof FolderIdRoute
   PublicIdRoute: typeof PublicIdRoute
-  ApiClassesIdRoute: typeof ApiClassesIdRoute
-  ApiFoldersIdRoute: typeof ApiFoldersIdRoute
-  ApiSetsIdRoute: typeof ApiSetsIdRouteWithChildren
-  ApiSetsDiscoverRoute: typeof ApiSetsDiscoverRoute
-  ApiSetsSearchRoute: typeof ApiSetsSearchRoute
+  SetIdModeRoute: typeof SetIdModeRoute
   SetIdEditRoute: typeof SetIdEditRoute
-  SetIdFlashcardsRoute: typeof SetIdFlashcardsRoute
   SetIdLearnRoute: typeof SetIdLearnRoute
-  SetIdMatchRoute: typeof SetIdMatchRoute
-  SetIdTestRoute: typeof SetIdTestRoute
-  SetIdWriteRoute: typeof SetIdWriteRoute
   SetIdIndexRoute: typeof SetIdIndexRoute
+  ApiSetsIdCsvRoute: typeof ApiSetsIdCsvRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -390,13 +235,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/import': {
-      id: '/import'
-      path: '/import'
-      fullPath: '/import'
-      preLoaderRoute: typeof ImportRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/signin': {
       id: '/signin'
       path: '/signin'
@@ -411,25 +249,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignupRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/analytics': {
-      id: '/api/analytics'
-      path: '/api/analytics'
-      fullPath: '/api/analytics'
-      preLoaderRoute: typeof ApiAnalyticsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/card-metadata': {
-      id: '/api/card-metadata'
-      path: '/api/card-metadata'
-      fullPath: '/api/card-metadata'
-      preLoaderRoute: typeof ApiCardMetadataRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/dashboard': {
-      id: '/api/dashboard'
-      path: '/api/dashboard'
-      fullPath: '/api/dashboard'
-      preLoaderRoute: typeof ApiDashboardRouteImport
+    '/study': {
+      id: '/study'
+      path: '/study'
+      fullPath: '/study'
+      preLoaderRoute: typeof StudyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth/callback': {
@@ -437,13 +261,6 @@ declare module '@tanstack/react-router' {
       path: '/auth/callback'
       fullPath: '/auth/callback'
       preLoaderRoute: typeof AuthCallbackRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/class/$id': {
-      id: '/class/$id'
-      path: '/class/$id'
-      fullPath: '/class/$id'
-      preLoaderRoute: typeof ClassIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/folder/$id': {
@@ -460,46 +277,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/classes/$id': {
-      id: '/api/classes/$id'
-      path: '/api/classes/$id'
-      fullPath: '/api/classes/$id'
-      preLoaderRoute: typeof ApiClassesIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/folders/$id': {
-      id: '/api/folders/$id'
-      path: '/api/folders/$id'
-      fullPath: '/api/folders/$id'
-      preLoaderRoute: typeof ApiFoldersIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/sets/$id': {
-      id: '/api/sets/$id'
-      path: '/api/sets/$id'
-      fullPath: '/api/sets/$id'
-      preLoaderRoute: typeof ApiSetsIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/sets/discover': {
-      id: '/api/sets/discover'
-      path: '/api/sets/discover'
-      fullPath: '/api/sets/discover'
-      preLoaderRoute: typeof ApiSetsDiscoverRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/sets/search': {
-      id: '/api/sets/search'
-      path: '/api/sets/search'
-      fullPath: '/api/sets/search'
-      preLoaderRoute: typeof ApiSetsSearchRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/set/$id/': {
       id: '/set/$id/'
       path: '/set/$id'
       fullPath: '/set/$id/'
       preLoaderRoute: typeof SetIdIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/set/$id/$mode': {
+      id: '/set/$id/$mode'
+      path: '/set/$id/$mode'
+      fullPath: '/set/$id/$mode'
+      preLoaderRoute: typeof SetIdModeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/set/$id/edit': {
@@ -509,13 +298,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SetIdEditRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/set/$id/flashcards': {
-      id: '/set/$id/flashcards'
-      path: '/set/$id/flashcards'
-      fullPath: '/set/$id/flashcards'
-      preLoaderRoute: typeof SetIdFlashcardsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/set/$id/learn': {
       id: '/set/$id/learn'
       path: '/set/$id/learn'
@@ -523,75 +305,31 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SetIdLearnRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/set/$id/match': {
-      id: '/set/$id/match'
-      path: '/set/$id/match'
-      fullPath: '/set/$id/match'
-      preLoaderRoute: typeof SetIdMatchRouteImport
+    '/api/sets/$id/csv': {
+      id: '/api/sets/$id/csv'
+      path: '/api/sets/$id/csv'
+      fullPath: '/api/sets/$id/csv'
+      preLoaderRoute: typeof ApiSetsIdCsvRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/set/$id/test': {
-      id: '/set/$id/test'
-      path: '/set/$id/test'
-      fullPath: '/set/$id/test'
-      preLoaderRoute: typeof SetIdTestRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/set/$id/write': {
-      id: '/set/$id/write'
-      path: '/set/$id/write'
-      fullPath: '/set/$id/write'
-      preLoaderRoute: typeof SetIdWriteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/api/sets/$id/export/csv': {
-      id: '/api/sets/$id/export/csv'
-      path: '/export/csv'
-      fullPath: '/api/sets/$id/export/csv'
-      preLoaderRoute: typeof ApiSetsIdExportCsvRouteImport
-      parentRoute: typeof ApiSetsIdRoute
     }
   }
 }
-
-interface ApiSetsIdRouteChildren {
-  ApiSetsIdExportCsvRoute: typeof ApiSetsIdExportCsvRoute
-}
-
-const ApiSetsIdRouteChildren: ApiSetsIdRouteChildren = {
-  ApiSetsIdExportCsvRoute: ApiSetsIdExportCsvRoute,
-}
-
-const ApiSetsIdRouteWithChildren = ApiSetsIdRoute._addFileChildren(
-  ApiSetsIdRouteChildren,
-)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CreateRoute: CreateRoute,
   DashboardRoute: DashboardRoute,
-  ImportRoute: ImportRoute,
   SigninRoute: SigninRoute,
   SignupRoute: SignupRoute,
-  ApiAnalyticsRoute: ApiAnalyticsRoute,
-  ApiCardMetadataRoute: ApiCardMetadataRoute,
-  ApiDashboardRoute: ApiDashboardRoute,
+  StudyRoute: StudyRoute,
   AuthCallbackRoute: AuthCallbackRoute,
-  ClassIdRoute: ClassIdRoute,
   FolderIdRoute: FolderIdRoute,
   PublicIdRoute: PublicIdRoute,
-  ApiClassesIdRoute: ApiClassesIdRoute,
-  ApiFoldersIdRoute: ApiFoldersIdRoute,
-  ApiSetsIdRoute: ApiSetsIdRouteWithChildren,
-  ApiSetsDiscoverRoute: ApiSetsDiscoverRoute,
-  ApiSetsSearchRoute: ApiSetsSearchRoute,
+  SetIdModeRoute: SetIdModeRoute,
   SetIdEditRoute: SetIdEditRoute,
-  SetIdFlashcardsRoute: SetIdFlashcardsRoute,
   SetIdLearnRoute: SetIdLearnRoute,
-  SetIdMatchRoute: SetIdMatchRoute,
-  SetIdTestRoute: SetIdTestRoute,
-  SetIdWriteRoute: SetIdWriteRoute,
   SetIdIndexRoute: SetIdIndexRoute,
+  ApiSetsIdCsvRoute: ApiSetsIdCsvRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

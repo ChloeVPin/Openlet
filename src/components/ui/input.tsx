@@ -1,29 +1,48 @@
-import { forwardRef } from 'react'
-import { Input as BaseInput, type InputProps as BaseInputProps } from '@base-ui/react/input'
+import { useId, type InputHTMLAttributes, type TextareaHTMLAttributes } from 'react'
 import { cn } from '../../lib/cn'
 
-/**
- * Base UI Input. Works with `<Field>` for label/error/hint wiring, or standalone.
- */
-export type InputProps = BaseInputProps
+const box =
+  'w-full rounded-control bg-paper px-3.5 text-base text-ink ring-1 ring-line outline-none ring-inset ' +
+  'focus:ring-2 focus:ring-blue aria-invalid:ring-2 aria-invalid:ring-red pointer-coarse:text-[16px]'
 
-const inputStyles =
-  'h-11 w-full rounded-lg border border-input bg-surface px-3.5 text-sm text-foreground outline-none transition-colors ' +
-  'placeholder:text-subtle-foreground ' +
-  'focus:border-ring focus:ring-2 focus:ring-ring/15 ' +
-  'disabled:pointer-events-none disabled:opacity-50 ' +
-  'aria-invalid:border-danger aria-invalid:ring-2 aria-invalid:ring-danger/15'
+export function Input({
+  className,
+  ...props
+}: InputHTMLAttributes<HTMLInputElement> & { ref?: React.Ref<HTMLInputElement> }) {
+  return <input className={cn(box, 'h-11', className)} {...props} />
+}
 
-export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { className, type = 'text', ...props },
-  ref,
-) {
+/** Grows with what is typed. */
+export function TextArea({
+  className,
+  ...props
+}: TextareaHTMLAttributes<HTMLTextAreaElement> & { ref?: React.Ref<HTMLTextAreaElement> }) {
   return (
-    <BaseInput
-      ref={ref}
-      type={type}
-      className={cn(inputStyles, className)}
+    <textarea
+      rows={1}
+      className={cn(box, 'field-sizing-content min-h-11 resize-none py-[11px]', className)}
       {...props}
     />
   )
-})
+}
+
+export function Field({
+  label,
+  optional,
+  children,
+}: {
+  label: string
+  optional?: boolean
+  children: (id: string) => React.ReactNode
+}) {
+  const id = useId()
+  return (
+    <div className="grid gap-1.5">
+      <label htmlFor={id} className="text-small font-semibold">
+        {label}
+        {optional && <span className="font-normal text-ink-2"> (optional)</span>}
+      </label>
+      {children(id)}
+    </div>
+  )
+}

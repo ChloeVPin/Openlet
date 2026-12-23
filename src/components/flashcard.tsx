@@ -1,156 +1,134 @@
-import React from 'react'
-import { Volume2, Star } from 'lucide-react'
+import type { ReactNode } from 'react'
 import { cn } from '../lib/cn'
+import { Button } from './ui/button'
+import { Icon } from './icons'
 
-const FLIP_MS = 650
+/** Short words are set large. Long ones step down until they fit, then scroll. */
+function sizeFor(text: string) {
+  if (text.length <= 24) return 'text-word font-semibold tracking-[-0.02em]'
+  if (text.length <= 80) return 'text-phrase font-semibold tracking-[-0.015em]'
+  if (text.length <= 180) return 'text-title'
+  return 'text-large text-left'
+}
 
-export function FlashcardFace({
-  label,
-  text,
-  flipped,
-  side,
-  size = 'lg',
-  isStarred,
-  onToggleStar,
+export function CardText({ children, className }: { children: string; className?: string }) {
+  return (
+    <p
+      dir="auto"
+      className={cn(
+        'max-w-full text-center wrap-anywhere whitespace-pre-line',
+        sizeFor(children),
+        className,
+      )}
+    >
+      {children}
+    </p>
+  )
+}
+
+/** The paper: one side of a card, here or in the library's pile. */
+export const paper = 'rounded-card bg-paper shadow-card'
+
+function Side({
+  children,
+  hidden,
+  back,
 }: {
-  label: string
-  text: string
-  flipped: boolean
-  side: 'front' | 'back'
-  size?: 'md' | 'lg'
-  isStarred?: boolean
-  onToggleStar?: (e: React.MouseEvent) => void
+  children: ReactNode
+  hidden: boolean
+  back?: boolean
 }) {
-  const isFront = side === 'front'
-
-  const handleSpeak = (e: React.MouseEvent) => {
-    e.stopPropagation()
-    if (!('speechSynthesis' in window)) return
-    window.speechSynthesis.cancel()
-    const utterance = new SpeechSynthesisUtterance(text)
-    window.speechSynthesis.speak(utterance)
-  }
-
   return (
     <div
-      className={cn(
-        'absolute inset-0 flex flex-col items-center justify-center rounded-2xl border border-border bg-surface p-6 sm:p-8',
-        !isFront && 'border-brand-soft bg-brand-soft/40',
-        size === 'lg' ? 'min-h-[280px]' : 'min-h-[200px]',
-      )}
-      style={{
-        backfaceVisibility: 'hidden',
-        WebkitBackfaceVisibility: 'hidden',
-        transform: isFront ? 'rotateY(0deg)' : 'rotateY(180deg)',
-        boxShadow: 'var(--elevation-card)',
-      }}
-      aria-hidden={isFront ? flipped : !flipped}
+      aria-hidden={hidden}
+      inert={hidden}
+      className={cn(paper, 'absolute inset-0 pt-16', back && 'transform-[rotateY(180deg)]')}
     >
-      <div className="absolute right-4 top-4 flex items-center gap-1">
-        {onToggleStar && (
-          <button
-            type="button"
-            onClick={onToggleStar}
-            className={cn(
-              "rounded-xl p-2 transition hover:bg-background",
-              isStarred ? "text-warning hover:text-warning/80" : "text-subtle-foreground hover:text-foreground"
-            )}
-            aria-label={isStarred ? "Unstar card" : "Star card"}
-          >
-            <Star className="size-4" fill={isStarred ? "currentColor" : "none"} />
-          </button>
-        )}
-        <button
-          type="button"
-          onClick={handleSpeak}
-          className="rounded-xl p-2 text-subtle-foreground transition hover:bg-background hover:text-foreground"
-          aria-label="Listen to pronunciation"
-        >
-          <Volume2 className="size-4" />
-        </button>
+      <div className="flex h-full overflow-y-auto px-6 pb-16 sm:px-14">
+        {/* Auto margins center short text and still let long text start at the top. */}
+        <div className="m-auto grid max-w-full justify-items-center gap-5">{children}</div>
       </div>
-
-      <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-subtle-foreground">{label}</p>
-      <p
-        className={cn(
-          'mt-4 max-w-full text-center leading-snug text-foreground',
-          isFront ? 'font-display font-semibold' : 'font-semibold',
-          size === 'lg' ? 'text-xl sm:text-2xl' : 'text-lg',
-          text.length > 120 && 'text-base sm:text-lg font-sans',
-          text.length > 220 && 'text-sm sm:text-base font-sans',
-        )}
-      >
-        {text}
-      </p>
-      {isFront && !flipped && (
-        <p className="mt-8 text-xs font-semibold text-subtle-foreground">Click to flip</p>
-      )}
     </div>
   )
 }
 
+/**
+ * The card. Its back repeats the front, small, so the answer never stands alone.
+ * Give it a new `key` for each card: it then starts face up instead of turning back.
+ */
 export function Flashcard({
-  term,
-  definition,
-  flipped,
-  onFlip,
-  termFirst = true,
-  size = 'lg',
-  className,
-  isStarred,
-  onToggleStar,
+  front,
+  back,
+  turned,
+  onTurn,
+  note,
+  tools,
 }: {
-  term: string
-  definition: string
-  flipped: boolean
-  onFlip?: () => void
-  termFirst?: boolean
-  size?: 'md' | 'lg'
-  className?: string
-  isStarred?: boolean
-  onToggleStar?: (e: React.MouseEvent) => void
+  front: string
+  back: string
+  turned: boolean
+  onTurn?: () => void
+  /** Small text in the corner, like the set a card comes from. */
+  note?: string
+  tools?: ReactNode
 }) {
-  const front = termFirst
-    ? { label: 'Term', text: term }
-    : { label: 'Definition', text: definition }
-  const back = termFirst ? { label: 'Definition', text: definition } : { label: 'Term', text: term }
-
   return (
-    <div
-      data-flip-card
-      className={cn(
-        'w-full cursor-pointer select-none outline-none focus:outline-none focus-visible:outline-none',
-        className,
-      )}
-      style={{ perspective: '1600px', perspectiveOrigin: '50% 50%' }}
-      onClick={onFlip}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault()
-          e.stopPropagation()
-          onFlip?.()
-        }
-      }}
-      aria-label={flipped ? `Showing ${back.label}` : `Showing ${front.label}. Flip card`}
-    >
+    <div className="relative min-h-64 flex-1 perspective-[2000px]">
+      {/* A click anywhere turns it. The button below does the same for the keyboard. */}
       <div
-        className={cn(
-          'relative w-full',
-          size === 'lg' ? 'h-[min(48vh,340px)] min-h-[260px]' : 'h-52',
-        )}
-        style={{
-          transformStyle: 'preserve-3d',
-          WebkitTransformStyle: 'preserve-3d',
-          transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
-          transition: `transform ${FLIP_MS}ms cubic-bezier(0.22, 1, 0.36, 1)`,
-          willChange: 'transform',
-        }}
+        data-turned={turned || undefined}
+        onClick={onTurn}
+        className={cn('turn absolute inset-0', onTurn && 'cursor-pointer')}
       >
-        <FlashcardFace {...front} flipped={flipped} side="front" size={size} isStarred={isStarred} onToggleStar={onToggleStar} />
-        <FlashcardFace {...back} flipped={flipped} side="back" size={size} isStarred={isStarred} onToggleStar={onToggleStar} />
+        <Side hidden={turned}>
+          <CardText>{front}</CardText>
+        </Side>
+        <Side hidden={!turned} back>
+          <p
+            dir="auto"
+            className="line-clamp-3 max-w-full text-center text-large text-ink-2 wrap-anywhere"
+          >
+            {front}
+          </p>
+          <CardText className="font-normal">{back || 'No definition yet'}</CardText>
+        </Side>
+      </div>
+      <div className="pointer-events-none absolute inset-x-0 top-0 flex h-16 items-center justify-between gap-4 pr-4 pl-7">
+        <span className="truncate text-small text-ink-2">{note}</span>
+        <span className="pointer-events-auto flex shrink-0">{tools}</span>
       </div>
     </div>
+  )
+}
+
+export function StarButton({ isStarred, onClick }: { isStarred: boolean; onClick: () => void }) {
+  return (
+    <Button
+      look="plain"
+      size="icon"
+      aria-label="Star"
+      aria-pressed={isStarred}
+      onClick={onClick}
+      className={isStarred ? 'text-blue hover:text-blue-deep' : ''}
+    >
+      <Icon name="star" filled={isStarred} />
+    </Button>
+  )
+}
+
+/** Reads a side aloud with the browser's own voice. */
+export function SpeakButton({ text }: { text: string }) {
+  return (
+    <Button
+      look="plain"
+      size="icon"
+      aria-label="Listen"
+      onClick={() => {
+        window.speechSynthesis?.cancel()
+        window.speechSynthesis?.speak(new SpeechSynthesisUtterance(text))
+      }}
+    >
+      <Icon name="speaker" />
+    </Button>
   )
 }
