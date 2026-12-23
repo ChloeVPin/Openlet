@@ -1,9 +1,11 @@
-import { createStart, createCsrfMiddleware } from '@tanstack/react-start'
-
-const csrfMiddleware = createCsrfMiddleware({
-  filter: (ctx) => ctx.handlerType === 'serverFn',
-})
+import { createCsrfMiddleware, createStart } from '@tanstack/react-start'
+import { plainErrors, securityHeaders, setupCheck } from './lib/server/middleware'
 
 export const startInstance = createStart(() => ({
-  requestMiddleware: [csrfMiddleware],
+  requestMiddleware: [
+    securityHeaders,
+    createCsrfMiddleware({ filter: ({ handlerType }) => handlerType === 'serverFn' }),
+    setupCheck,
+  ],
+  functionMiddleware: [plainErrors],
 }))
