@@ -1,16 +1,15 @@
 version: 2
 updates:
-  # Maintain Node.js / pnpm dependencies in package.json
-  - package-ecosystem: "npm"
-    directory: "/"
+  - package-ecosystem: npm
+    directory: /
     schedule:
-      interval: "weekly"
-    # Group non-breaking updates to prevent PR spam
+      interval: monthly
+    # One pull request for all the small updates.
     groups:
-      dependencies:
-        patterns:
-          - "*"
-        update-types:
-          - "minor"
-          - "patch"
-    open-pull-requests-limit: 5
+      small-updates:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
