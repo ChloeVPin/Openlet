@@ -34,7 +34,7 @@ function fromAnki(text: string): string {
   if (!head.includes('#html:true')) return body
   return body
     .replace(/<br\s*\/?>|<\/div>(?=.)/gi, ' ')
-    .replace(/<[^>\n]*>/g, '')
+    .replace(/<[^>\n]*>|</g, '')
     .replace(/&nbsp;/g, ' ')
     .replace(/&lt;/g, '<')
     .replace(/&gt;/g, '>')

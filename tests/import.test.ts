@@ -78,6 +78,14 @@ it('reads what Anki exports as plain text', () => {
   ])
 })
 
+it('takes nested and unfinished tags out of an Anki export', () => {
+  const text = '#separator:tab\n#html:true\n<<b>Mali</b>\tBamako\nOslo <script\tNorway\n'
+  expect(pairs(text, 'Notes.txt')).toEqual([
+    ['Mali', 'Bamako'],
+    ['Oslo script', 'Norway'],
+  ])
+})
+
 it('finds nothing in nothing', () => {
   expect(parseCards('')).toEqual([])
   expect(parseCards(' \n\n ')).toEqual([])
