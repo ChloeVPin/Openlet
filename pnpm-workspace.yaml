@@ -4,3 +4,6 @@ allowBuilds:
   "@embedded-postgres/darwin-x64": true
   "@embedded-postgres/linux-x64": true
   "@embedded-postgres/linux-arm64": true
+# drizzle-kit still asks for an esbuild with a security problem (GHSA-67mh-4wv8-2f99).
+overrides:
+  "@esbuild-kit/core-utils>esbuild": "^0.25.12"
